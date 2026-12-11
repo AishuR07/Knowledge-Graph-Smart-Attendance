@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Attendance System</h1>
+    <h2>Student Registration</h2>
+    <p>Enter your school details below</p>
+
+    <form action="/register" method="POST">
+
+        <label>Student Name</label>
+        <input type="text" name="name" required>
+
+        <label>Student ID</label>
+        <input type="text" name="student_id" required>
+
+        <label>Class</label>
+        <select name="class_name" required>
+            <option value="">Select Class</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+            <option>11</option>
+            <option>12</option>
+        </select>
+
+        <label>Section</label>
+        <select name="section" required>
+            <option value="">Select Section</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+
+        <label>Roll Number</label>
+        <input type="text" name="roll_number" required>
+
+        <button type="submit">Register Student</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

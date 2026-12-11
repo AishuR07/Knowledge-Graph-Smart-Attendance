@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fingerprint Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Attendance System</h1>
+    <h2>Fingerprint Registration</h2>
+
+    <p>Select a student to simulate fingerprint registration.</p>
+
+    <form action="/fingerprint" method="POST">
+
+        <label>Select Student</label>
+
+        <select name="student_id" required>
+            <option value="">Choose Student</option>
+
+            {% for student in students %}
+            <option value="{{ student[0] }}">
+                {{ student[1] }} - Class {{ student[2] }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Start Fingerprint Scan</button>
+
+    </form>
+
+    <p><a href="/">Back to Student Registration</a></p>
+
+</div>
+
+</body>
+</html>
